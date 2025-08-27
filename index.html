@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luxury Car Rentals</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #0d0d0d;
+    color: #f5f5f5;
+    line-height: 1.4;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+  button {
+    cursor: pointer;
+  }
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+  }
+
+  /* Header/Nav */
+  header {
+    position: relative;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    z-index: 1000;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+  .logo svg {
+    width: 36px;
+    height: 20px;
+    margin-right: 10px;
+    fill: #f5f5f5;
+  }
+  nav {
+    flex-grow: 1;
+    margin-left: 40px;
+  }
+  nav ul {
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  nav ul li {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    color: #f97316;
+  }
+  .phone-contact {
+    font-size: 0.9rem;
+    border: 1px solid #444;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+  .phone-contact:hover,
+  .phone-contact:focus {
+    border-color: #f97316;
+    color: #f97316;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a71b01d6-0ee0-4c8d-bd25-5d85beb0f34f.png') center/cover no-repeat;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding-left: 5vw;
+    color: #fff;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 450px;
+  }
+  .hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 900;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 35px;
+    opacity: 0.85;
+  }
+  .btn-discover {
+    padding: 14px 32px;
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  .btn-discover:hover,
+  .btn-discover:focus {
+    background-color: #f97316;
+    border-color: #f97316;
+    color: #0d0d0d;
+    outline: none;
+  }
+
+  /* Today's Specials Section */
+  .todays-specials {
+    padding: 60px 20px 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .todays-specials-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  .todays-specials-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .filter-options {
+    display: flex;
+    gap: 28px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    user-select: none;
+  }
+  .filter-options span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #a2a2a2;
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 6px 14px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+  }
+  .filter-options span svg {
+    width: 16px;
+    height: 16px;
+    fill: #a2a2a2;
+  }
+  .filter-options span:hover,
+  .filter-options span.active {
+    color: #f97316;
+    border-color: #f97316;
+  }
+  .filter-options span:hover svg,
+  .filter-options span.active svg {
+    fill: #f97316;
+  }
+
+  /* Cards Container & Cards */
+  .cards {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .card {
+    background-color: #121212;
+    border-radius: 8px;
+    padding: 20px 18px 28px;
+    width: 280px;
+    box-shadow: 0 0 32px #f9731633;
+  }
+  .card img {
+    display: block;
+    margin: 0 auto 18px;
+    width: 100%;
+    object-fit: contain;
+    max-height: 140px;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: #f5f5f5;
+  }
+  .card-price {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fca311;
+  }
+  .stars {
+    margin-bottom: 10px;
+  }
+
+  /* Star rating style */
+  .stars svg {
+    width: 18px;
+    height: 18px;
+    fill: #fca311;
+    margin-right: 2px;
+  }
+  .stars svg.inactive {
+    fill: #555;
+  }
+
+  /* Boystoy Miami Section */
+  .featured-car {
+    background: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/da30c0f0-b473-4299-81e8-2bbc22477f63.png') center center/cover no-repeat;
+    min-height: 340px;
+    margin: 60px 20px 80px;
+    border-radius: 12px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+    border-top: 3px solid #f97316;
+  }
+  @media (max-width: 550px) {
+    .featured-car {
+      padding-left: 20px;
+      min-height: 280px;
+    }
+  }
+  .featured-car-content {
+    max-width: 320px;
+  }
+  .featured-car-content h3 {
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin: 0 0 6px;
+    letter-spacing: 2px;
+    line-height: 1.1;
+  }
+  .featured-car-content .follow {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #f97316;
+    letter-spacing: 0.4px;
+    border-top: 1.5px solid #f97316;
+    border-bottom: 1.5px solid #f97316;
+    display: inline-block;
+    padding: 4px 18px 6px;
+    margin-top: 10px;
+    user-select: none;
+  }
+
+  /* Luxury Car Rental Miami Section */
+  .luxury-rental {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+  }
+  .luxury-rental-text {
+    flex: 1 1 400px;
+    color: #ddd;
+  }
+  .luxury-rental-text h2 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  .luxury-rental-text p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 28px;
+  }
+  .features-icons {
+    display: flex;
+    gap: 30px;
+  }
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #bbb;
+  }
+  .feature svg {
+    height: 24px;
+    width: 24px;
+    fill: #f97316;
+  }
+
+  .rental-images {
+    flex: 1 1 400px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+  .rental-images img {
+    border-radius: 14px;
+    box-shadow: 0 0 18px #f9731644;
+    width: 48%;
+    object-fit: cover;
+    max-height: 250px;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #121212;
+    color: #888;
+    padding: 40px 20px 40px;
+    font-size: 0.9rem;
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .footer-logo svg {
+    width: 36px;
+    height: 20px;
+    fill: #f5f5f5;
+  }
+  .footer-contact {
+    flex: 1;
+    min-width: 240px;
+    line-height: 1.6;
+  }
+  .footer-contact a {
+    color: #bbb;
+  }
+  .footer-socials {
+    margin-top: 14px;
+    display: flex;
+    gap: 20px;
+  }
+  .footer-socials a svg {
+    fill: #bbb;
+    width: 22px;
+    height: 22px;
+    transition: fill 0.3s ease;
+  }
+  .footer-socials a:hover svg,
+  .footer-socials a:focus svg {
+    fill: #f97316;
+  }
+
+  /* Contact form */
+  .form-container {
+    flex: 1;
+    min-width: 280px;
+  }
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 14px;
+  }
+  form input[type="text"],
+  form input[type="email"],
+  form input[type="tel"] {
+    background-color: #222;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 9px 12px;
+    color: #eee;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: border-color 0.3s ease;
+  }
+  form input[type="text"]:focus,
+  form input[type="email"]:focus,
+  form input[type="tel"]:focus {
+    border-color: #f97316;
+    outline: none;
+  }
+  form input[name="address"] {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  form button {
+    grid-column: 2 / -1;
+    padding: 10px 0;
+    background-color: #f97316;
+    color: #0d0d0d;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+  }
+  form button:hover,
+  form button:focus {
+    background-color: #d65a07;
+    outline: none;
+  }
+
+  /* Bottom footer */
+  .footer-bottom {
+    margin-top: 34px;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    color: #444;
+  }
+  .footer-bottom a {
+    color: #444;
+    font-weight: 700;
+  }
+  .footer-bottom a:hover,
+  .footer-bottom a:focus {
+    color: #f97316;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav ul {
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+    }
+    .cards {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 670px) {
+    header {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    nav {
+      order: 3;
+      flex-grow: 1;
+      margin-left: 0;
+    }
+    .phone-contact {
+      order: 2;
+    }
+    nav ul {
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .luxury-rental {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .form-container form {
+      grid-template-columns: 1fr;
+    }
+    form input[name="address"],
+    form button {
+      grid-column: 1 / -1;
+    }
+    .featured-car {
+      border-top: none;
+      border-radius: 0;
+      min-height: 280px;
+      padding-left: 20px;
+      justify-content: center;
+      text-align: center;
+    }
+    .featured-car-content h3 {
+      font-size: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="container" role="banner">
+  <a href="#" class="logo" aria-label="Autocar - Luxury Car Rental Logo">
+    <svg viewBox="0 0 120 60" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M12 37h13l27-27H39l-27 27h22zM90 5l-26 26h13l27-27h-21zM16 42h30l-30 13v-13zm74 0h-31l31 13v-13z" /></svg>
+    AUTOcar
+  </a>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#home" tabindex="0">Home</a></li>
+      <li><a href="#gallery" tabindex="0">Gallery</a></li>
+      <li><a href="#about" tabindex="0">About</a></li>
+      <li><a href="#contact" tabindex="0">Contact Us</a></li>
+    </ul>
+  </nav>
+  <a class="phone-contact" href="tel:+09532079798" aria-label="Call us at +953 207 9798">+953 207 9798</a>
+</header>
+
+<section class="hero" aria-label="Luxury lifestyle rental roadster in modern artistic backdrop">
+  <div class="hero-content">
+    <h1>LUXURY<br />LIFESTYLE<br />RENTALS</h1>
+    <p>Enjoy the most luxurious experience</p>
+    <button class="btn-discover" aria-label="Discover our luxury lifestyle rentals">Discover</button>
+  </div>
+</section>
+
+<section class="todays-specials container" aria-labelledby="specials-title">
+  <div class="todays-specials-header">
+    <h2 id="specials-title">TODAYS SPECIALS</h2>
+    <div class="filter-options" role="list" aria-label="Filter Today's Specials">
+      <span role="listitem" tabindex="0" aria-selected="false" title="View All Cars">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 8h18v10H3V8zM5 19h14v2H5v-2zM1 6h22V4H1v2z"/></svg> View All Cars
+      </span>
+      <span role="listitem" tabindex="0" aria-selected="true" class="active" title="SUV Cars">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm1-14h12v6h-1l-1-4h-6l-1 4H6v-6zm12 0H7v2h11v-2z"/></svg> SVU
+      </span>
+      <span role="listitem" tabindex="0" aria-selected="false" title="Luxury Cars">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 16v-4l-6-3-6 3v4l-2 2v2h18v-2l-2-2zM8 13l4-2.18L16 13v3H8v-3z"/></svg> Luxury
+      </span>
+    </div>
+  </div>
+
+  <div class="cards" role="list">
+    <article class="card" role="listitem" tabindex="0" aria-label="Marcedess Class 2, price 500 dollars per day">
+      <img src="m1.png" alt="White Marcedess Class 2 luxury  car" onerror="this.style.display='none';" />
+      <div class="card-title">Marcedess Class 2</div>
+      <div class="stars" aria-label="4-star rating out of 5">
+        <svg><title>Star filled</title><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg class="inactive"><title>Star empty</title><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+      <div class="card-price">$500.00</div>
+    </article>
+    <article class="card" role="listitem" tabindex="0" aria-label="Range Rover, price 450 dollars per day">
+      <img src="ro.png" alt="White Range Rover luxury SUV car" onerror="this.style.display='none';" />
+      <div class="card-title">Range Rover</div>
+      <div class="stars" aria-label="3-star rating out of 5">
+        <svg><title>Star filled</title><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg class="inactive" /><svg class="inactive" />
+      </div>
+      <div class="card-price">$450.00</div>
+    </article>
+    <article class="card" role="listitem" tabindex="0" aria-label="Marcedess Class, price 500 dollars per day">
+      <img src="m4.png" alt="Black Marcedess Class luxury sedan car angled right on black background" onerror="this.style.display='none';" />
+      <div class="card-title">Marcedess Class</div>
+      <div class="stars" aria-label="4-star rating out of 5">
+        <svg><title>Star filled</title><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg class="inactive"><title>Star empty</title><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+      <div class="card-price">$500.00</div>
+    </article>
+  </div>
+</section>
+
+<section class="featured-car" aria-label="Featured Volkswagen sportscar black with red line">
+  <div class="featured-car-content">
+    <h3>BOYSTOY<br/>PHILIPPINES</h3>
+    <div class="follow" tabindex="0" role="link" aria-label="Follow us on social media">Follow us</div>
+  </div>
+</section>
+
+<section class="luxury-rental" aria-labelledby="rental-title">
+  <div class="luxury-rental-text">
+    <h2 id="rental-title">LUXURY CAR RENTAL PHILIPPINES</h2>
+    <p>A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradise</p>
+    <div class="features-icons" role="list">
+      <div class="feature" role="listitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6h-1V4a1 1 0 0 0-1-1h-1v3h-2V3h-2v3h-2V3H8a1 1 0 0 0-1 1v2H6a2 2 0 0 0-2 2v10a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V8a2 2 0 0 0-2-2z"/></svg>
+        Motors
+      </div>
+      <div class="feature" role="listitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 16v5h3v-5H7zM3 7h14v2H3zM3 19h14v2H3z"/></svg>
+        Pick up
+      </div>
+      <div class="feature" role="listitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18v-2H3v2zm0-12h18v-2H3v2z"/></svg>
+        Luxury
+      </div>
+    </div>
+  </div>
+  <div class="rental-images" aria-hidden="true">
+    <img src="11.png" alt="Luxurious black sports car rear with door open in a dark room with blue backlight" onerror="this.style.display='none';" />
+    <img src="22.png" alt="Luxury dark sports car driving inside modern tunnel with central light beam above" onerror="this.style.display='none';" />
+  </div>
+</section>
+
+<footer role="contentinfo" class="container" aria-label="Site Footer" style="margin-bottom:40px;">
+  <div class="footer-container">
+    <div class="footer-contact" aria-label="Company contact information">
+      <div class="footer-logo" aria-hidden="true">
+        <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><path d="M12 37h13l27-27H39l-27 27h22zM90 5l-26 26h13l27-27h-21zM16 42h30l-30 13v-13zm74 0h-31l31 13v-13z" /></svg>
+        <strong>AUTOcar</strong>
+      </div>
+      <address>
+        <p>UAE - Philippines</p>
+        <p><a href="tel:+9533079798" aria-label="Phone number +953 207 9798">+953 207 0798</a></p>
+        <p><a href="johnivan558@gmail.com">johnivan558@gmail.com</a></p>
+      </address>
+      <div class="footer-socials" aria-label="Social media links">
+        <a href="#" aria-label="Visit our WhatsApp" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.75 14.1c-.24-.12-1.4-.68-1.62-.76-.22-.08-.38-.12-.54.12s-.62.76-.76.9c-.14.14-.28.16-.52.06-.24-.1-1.03-.38-1.96-1.21-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.38.1-.5.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.48-.4-.42-.54-.42-.14 0-.3-.02-.46-.02-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.68 2.56 4.04 3.58.56.24 1 .38 1.34.5.56.18 1.08.15 1.48.09.46-.08 1.4-.6 1.6-1.18.2-.58.2-1.08.14-1.18-.04-.1-.22-.16-.46-.28zM12 2.04c-5.48 0-9.94 4.5-9.94 10.04 0 1.76.5 3.4 1.38 4.82L2 22l5.28-1.36c1.36.72 2.9 1.1 4.44 1.1 5.46 0 9.94-4.5 9.94-10 0-5.54-4.48-10.04-9.94-10.04z"/></svg>
+        </a>
+        <a href="#" aria-label="Visit our Facebook" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4c0 .7.6 1.3 1.3 1.3h11.48v-9.3h-3.13v-3.6h3.13V8.1c0-3.1 1.9-4.7 4.7-4.7 1.3 0 2.5.1 2.8.1v3.2h-1.85c-1.46 0-1.7.7-1.7 1.6v2.2h3.38l-.44 3.55h-2.93v9.3H22.7c.7 0 1.3-.6 1.3-1.3V1.3c0-.7-.6-1.3-1.3-1.3z"/></svg>
+        </a>
+        <a href="#" aria-label="Visit our Instagram" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.75 2A5.75 5.75 0 0 0 2 7.75v8.5A5.75 5.75 0 0 0 7.75 22h8.5A5.75 5.75 0 0 0 22 16.25v-8.5A5.75 5.75 0 0 0 16.25 2h-8.5zm8.5 1.75c.9 0 1.63.73 1.63 1.63v8.24a1.63 1.63 0 0 1-1.63 1.63h-8.24a1.63 1.63 0 0 1-1.63-1.63v-8.24c0-.9.73-1.63 1.63-1.63h8.24zm-4.12 2.83a4.56 4.56 0 1 0 0 9.12 4.56 4.56 0 0 0 0-9.12zm0 1.5a3.06 3.06 0 1 1 0 6.12 3.06 3.06 0 0 1 0-6.12zm4.9-.6a.84.84 0 1 1-1.68 0 .84.84 0 0 1 1.68 0z"/></svg>
+        </a>
+        <a href="#" aria-label="Visit our Twitter" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.27 4.27 0 0 0 1.88-2.36 8.48 8.48 0 0 1-2.7 1.03 4.22 4.22 0 0 0-7.18 3.85 11.98 11.98 0 0 1-8.7-4.41 4.25 4.25 0 0 0 1.3 5.65 4.2 4.2 0 0 1-1.9-.52v.05a4.22 4.22 0 0 0 3.39 4.13 4.24 4.24 0 0 1-1.9.07 4.23 4.23 0 0 0 3.95 2.93 8.5 8.5 0 0 1-5.26 1.8c-.34 0-.68-.02-1.02-.06a12 12 0 0 0 6.5 1.9c7.8 0 12.08-6.46 12.08-12.07 0-.18 0-.37-.01-.55A8.87 8.87 0 0 0 24 4.56a8.43 8.43 0 0 1-2.54.7z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="form-container" aria-label="Contact form to send message">
+      <form action="#" method="post" aria-live="polite" aria-relevant="additions removals" novalidate>
+        <input type="text" name="first" placeholder="first" aria-label="First name" required />
+        <input type="text" name="last" placeholder="last" aria-label="Last name" required />
+        <input type="email" name="email" placeholder="email" aria-label="Email address" required />
+        <input type="tel" name="phone" placeholder="phone number" aria-label="Phone number" pattern="[0-9\s()+-]*" />
+        <input type="text" name="address" placeholder="address" aria-label="Address" />
+        <button type="submit" aria-label="Send contact form">Send</button>
+      </form>
+    </div>
+  </div>
+
+    
+ 
+</footer>
+
+</body>
+</html>
+
